@@ -1,0 +1,10 @@
+# Persona layer: machine/employer-specific, never committed to the shell.
+/personas/
+/persona
+
+# Machine-local state and generated tool configs (re-created by `geist install`).
+/.geist/
+
+# OS / editor noise
+.DS_Store
+*.swp
