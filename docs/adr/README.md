@@ -4,5 +4,6 @@
 |---|---|---|
 | [0001](0001-shell-and-persona-layers.md) | A portable shell plus one local persona per context | accepted |
 | [0002](0002-worktrees-grouped-by-task.md) | Group worktrees by task, outside the main clones | accepted |
+| [0003](0003-canonical-sources-and-installer.md) | Tool-neutral sources plus an installer, not committed tool dotfolders | accepted |
 
 New records: copy `knowledge-base/adr/0000-template.md` here as `NNNN-short-title.md` and add a row above.
