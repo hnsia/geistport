@@ -8,5 +8,6 @@
 | [0004](0004-go-cli-standard-library.md) | A Go CLI using only the standard library, behind a shim | accepted |
 | [0005](0005-copy-templates.md) | Create personas and tasks by copying templates | accepted |
 | [0006](0006-work-lives-in-persona.md) | `work/` and the archive live in the persona, never the shell | accepted |
+| [0007](0007-third-party-packages.md) | Route third-party packages by contents: vendor skills, install harness mods natively | accepted |
 
 New records: copy `knowledge-base/adr/0000-template.md` here as `NNNN-short-title.md` and add a row above.
