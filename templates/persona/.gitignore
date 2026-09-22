@@ -1,0 +1,11 @@
+# Secrets
+persona.env
+
+# Main clones and task worktrees (code lives in the repos' own remotes)
+/repos/
+/work/*/code/
+
+# Uncomment to keep agent session transcripts out of the persona repo
+# /archive/*/sessions/
+
+.DS_Store
