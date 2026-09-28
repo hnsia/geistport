@@ -1,0 +1,16 @@
+# Skills (shell layer)
+
+Each folder is one skill (`<name>/SKILL.md`, open SKILL.md standard).
+`geist install` links them into every tool. Persona skills with the same name
+override these.
+
+| Skill | Use it to |
+|---|---|
+| `task-kickoff` | Start a task: `geist task new`, then write the plan before any code |
+
+Vendored third-party skills live in `../vendor/` (see `geist skills list`).
+To customise one, copy it here under the same name.
+
+Conventions: folder name equals `name` (lowercase-hyphenated). The
+description says *when* to use the skill. Keep bodies short and link to
+docs for detail.
