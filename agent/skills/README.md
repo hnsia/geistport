@@ -9,6 +9,7 @@ override these.
 | `task-kickoff` | Start a task: `geist task new`, then write the plan before any code |
 | `verify-change` | Verify a change: the repo's own checks, then generic checks against the plan |
 | `task-wrap-up` | Finish: links, retro, capture learnings, `geist task done` |
+| `knowledge-capture` | Put a learning in the right layer and folder |
 
 Vendored third-party skills live in `../vendor/` (see `geist skills list`).
 To customise one, copy it here under the same name.
