@@ -10,6 +10,7 @@ override these.
 | `verify-change` | Verify a change: the repo's own checks, then generic checks against the plan |
 | `task-wrap-up` | Finish: links, retro, capture learnings, `geist task done` |
 | `knowledge-capture` | Put a learning in the right layer and folder |
+| `promote-to-shell` | Generalise a persona learning into the shell, scrubbed |
 
 Vendored third-party skills live in `../vendor/` (see `geist skills list`).
 To customise one, copy it here under the same name.
