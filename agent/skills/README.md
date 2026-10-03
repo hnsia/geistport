@@ -11,6 +11,7 @@ override these.
 | `task-wrap-up` | Finish: links, retro, capture learnings, `geist task done` |
 | `knowledge-capture` | Put a learning in the right layer and folder |
 | `promote-to-shell` | Generalise a persona learning into the shell, scrubbed |
+| `persona-onboarding` | Set up a new persona (adapted from Matt Pocock's Home Repo setup prompt) |
 
 Vendored third-party skills live in `../vendor/` (see `geist skills list`).
 To customise one, copy it here under the same name.
