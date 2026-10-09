@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Shim for the geist CLI. Builds cli/ with Go when the sources changed, otherwise
+# falls back to a prebuilt binary in .geist/bin/. Safe to symlink onto your PATH.
+set -euo pipefail
+
+src="${BASH_SOURCE[0]}"
+while [ -L "$src" ]; do
+  dir="$(cd -P "$(dirname "$src")" && pwd)"
+  src="$(readlink "$src")"
+  [[ "$src" != /* ]] && src="$dir/$src"
+done
+root="$(cd -P "$(dirname "$src")/.." && pwd)"
+export GEIST_SHELL="${GEIST_SHELL:-$root}"
+
+bin="$root/.geist/bin/geist"
+if command -v go >/dev/null 2>&1; then
+  if [ ! -x "$bin" ] || [ -n "$(find "$root/cli" -newer "$bin" \( -name '*.go' -o -name 'go.mod' \) 2>/dev/null | head -n 1)" ]; then
+    mkdir -p "$root/.geist/bin"
+    (cd "$root/cli" && go build -o "$bin" .) >&2
+  fi
+  exec "$bin" "$@"
+fi
+
+os="$(uname -s | tr '[:upper:]' '[:lower:]')"
+arch="$(uname -m)"
+case "$arch" in x86_64) arch=amd64 ;; aarch64) arch=arm64 ;; esac
+for candidate in "$bin" "$root/.geist/bin/geist-$os-$arch"; do
+  if [ -x "$candidate" ]; then exec "$candidate" "$@"; fi
+done
+echo "geist: Go is not installed and no prebuilt binary was found for $os/$arch." >&2
+echo "    Install Go (https://go.dev/dl, or 'brew install go') and run this again." >&2
+exit 1

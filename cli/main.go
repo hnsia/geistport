@@ -1,0 +1,45 @@
+// Command geist manages a shell + persona agent workspace: it creates personas
+// from templates, installs the canonical agent setup into each coding
+// assistant (Claude Code, Codex, OpenCode), and runs the task/worktree
+// lifecycle. It uses only the Go standard library.
+package main
+
+import (
+	"fmt"
+	"os"
+)
+
+const version = "0.1.0"
+
+const usageText = `geist — shell + persona agent workspace
+
+Usage:
+  geist <command> [subcommand] [flags]
+
+Commands:
+  version                        Print the geist version
+
+Run 'geist <command> -h' for flags. Full reference: docs/guide/cli.md
+`
+
+func main() {
+	if len(os.Args) < 2 {
+		fmt.Print(usageText)
+		os.Exit(2)
+	}
+	cmd := os.Args[1]
+	var err error
+	switch cmd {
+	case "version", "--version", "-v":
+		fmt.Println(version)
+	case "help", "-h", "--help":
+		fmt.Print(usageText)
+	default:
+		fmt.Fprintf(os.Stderr, "geist: unknown command %q\n\n%s", cmd, usageText)
+		os.Exit(2)
+	}
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "geist:", err)
+		os.Exit(1)
+	}
+}
