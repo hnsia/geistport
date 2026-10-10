@@ -17,6 +17,7 @@ Usage:
   geist <command> [subcommand] [flags]
 
 Commands:
+  repos     list|clone|pointers  Work with the active persona's repos.json
   version                        Print the geist version
 
 Run 'geist <command> -h' for flags. Full reference: docs/guide/cli.md
@@ -27,9 +28,11 @@ func main() {
 		fmt.Print(usageText)
 		os.Exit(2)
 	}
-	cmd := os.Args[1]
+	cmd, args := os.Args[1], os.Args[2:]
 	var err error
 	switch cmd {
+	case "repos":
+		err = cmdRepos(args)
 	case "version", "--version", "-v":
 		fmt.Println(version)
 	case "help", "-h", "--help":
