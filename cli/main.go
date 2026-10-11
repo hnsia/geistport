@@ -17,6 +17,7 @@ Usage:
   geist <command> [subcommand] [flags]
 
 Commands:
+  persona   init|use|list|path   Create and switch personas (from templates/persona)
   repos     list|clone|pointers  Work with the active persona's repos.json
   version                        Print the geist version
 
@@ -31,6 +32,8 @@ func main() {
 	cmd, args := os.Args[1], os.Args[2:]
 	var err error
 	switch cmd {
+	case "persona":
+		err = cmdPersona(args)
 	case "repos":
 		err = cmdRepos(args)
 	case "version", "--version", "-v":
