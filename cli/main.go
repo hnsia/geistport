@@ -19,6 +19,7 @@ Usage:
 Commands:
   persona   init|use|list|path   Create and switch personas (from templates/persona)
   repos     list|clone|pointers  Work with the active persona's repos.json
+  env                            Print export lines (GEIST_SHELL, GEIST_PERSONA, persona.env)
   version                        Print the geist version
 
 Run 'geist <command> -h' for flags. Full reference: docs/guide/cli.md
@@ -36,6 +37,8 @@ func main() {
 		err = cmdPersona(args)
 	case "repos":
 		err = cmdRepos(args)
+	case "env":
+		err = cmdEnv(args)
 	case "version", "--version", "-v":
 		fmt.Println(version)
 	case "help", "-h", "--help":
