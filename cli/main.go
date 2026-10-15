@@ -21,6 +21,7 @@ Commands:
   install   [--dry-run]          Install skills, agents, instructions and MCP into each tool
   uninstall [--dry-run]          Remove everything 'geist install' created
   repos     list|clone|pointers  Work with the active persona's repos.json
+  task      new|add|list|path|done  Task folders with per-repo git worktrees
   env                            Print export lines (GEIST_SHELL, GEIST_PERSONA, persona.env)
   version                        Print the geist version
 
@@ -43,6 +44,8 @@ func main() {
 		err = cmdUninstall(args)
 	case "repos":
 		err = cmdRepos(args)
+	case "task":
+		err = cmdTask(args)
 	case "env":
 		err = cmdEnv(args)
 	case "version", "--version", "-v":
