@@ -19,6 +19,8 @@ Usage:
 Commands:
   persona   init|use|list|path   Create and switch personas (from templates/persona)
   install   [--dry-run]          Install skills, agents, instructions and MCP into each tool
+  vendor    add|update|list|remove  Copy third-party skills in at a pinned commit
+  skills    list                 Every skill with its origin (own, vendored, persona)
   uninstall [--dry-run]          Remove everything 'geist install' created
   repos     list|clone|pointers  Work with the active persona's repos.json
   task      new|add|list|path|done  Task folders with per-repo git worktrees
@@ -42,6 +44,10 @@ func main() {
 		err = cmdInstall(args)
 	case "uninstall":
 		err = cmdUninstall(args)
+	case "vendor":
+		err = cmdVendor(args)
+	case "skills":
+		err = cmdSkills(args)
 	case "repos":
 		err = cmdRepos(args)
 	case "task":
