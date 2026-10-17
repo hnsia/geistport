@@ -21,10 +21,12 @@ Commands:
   install   [--dry-run]          Install skills, agents, instructions and MCP into each tool
   vendor    add|update|list|remove  Copy third-party skills in at a pinned commit
   skills    list                 Every skill with its origin (own, vendored, persona)
+  plugins   list|sync            Native plugins recorded in agent/plugins.json
   uninstall [--dry-run]          Remove everything 'geist install' created
   repos     list|clone|pointers  Work with the active persona's repos.json
   task      new|add|list|path|done  Task folders with per-repo git worktrees
   env                            Print export lines (GEIST_SHELL, GEIST_PERSONA, persona.env)
+  doctor                         Check the setup and report problems
   version                        Print the geist version
 
 Run 'geist <command> -h' for flags. Full reference: docs/guide/cli.md
@@ -48,12 +50,16 @@ func main() {
 		err = cmdVendor(args)
 	case "skills":
 		err = cmdSkills(args)
+	case "plugins":
+		err = cmdPlugins(args)
 	case "repos":
 		err = cmdRepos(args)
 	case "task":
 		err = cmdTask(args)
 	case "env":
 		err = cmdEnv(args)
+	case "doctor":
+		err = cmdDoctor(args)
 	case "version", "--version", "-v":
 		fmt.Println(version)
 	case "help", "-h", "--help":
