@@ -26,6 +26,7 @@ Commands:
   repos     list|clone|pointers  Work with the active persona's repos.json
   task      new|add|list|path|done  Task folders with per-repo git worktrees
   env                            Print export lines (GEIST_SHELL, GEIST_PERSONA, persona.env)
+  doctor                         Check the setup and report problems
   version                        Print the geist version
 
 Run 'geist <command> -h' for flags. Full reference: docs/guide/cli.md
@@ -57,6 +58,8 @@ func main() {
 		err = cmdTask(args)
 	case "env":
 		err = cmdEnv(args)
+	case "doctor":
+		err = cmdDoctor(args)
 	case "version", "--version", "-v":
 		fmt.Println(version)
 	case "help", "-h", "--help":
