@@ -6,4 +6,5 @@
 | [daily-workflow.md](daily-workflow.md) | Planning, running a task, verifying, finishing |
 | [personas.md](personas.md) | Creating, switching and retiring personas; job changes |
 | [promotion.md](promotion.md) | Moving a learning from a persona into the shell safely |
+| [providers.md](providers.md) | What each tool (Claude Code, Codex, OpenCode) gets, and its quirks |
 | [cli.md](cli.md) | `geist` command reference |
