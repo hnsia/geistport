@@ -19,8 +19,20 @@ reshaped for the shell + persona layers.
 
 ## 1. Inventory repos
 
-Find git repos under the folders I name (default: `~`, skipping dependency
-folders). Record path, remote, visibility, default branch and last commit.
+**Ask before searching.** Unless I already named the folders, the first
+round asks only where to look. There is no default, and never scan `~`
+unless I pick it. Offer these, in any combination:
+- **Local folders:** suggest likely code roots that exist (for example
+  `~/Code`, `~/repos`, `~/src`, `~/dev`, `~/projects`). Listing their top level is
+  fine; searching inside them waits for my answer.
+- **Remote only:** list the repos of my GitHub account or orgs (`gh repo
+  list`) that have no local clone, as candidates to clone under
+  `<persona>/repos/`. If `gh` isn't logged in, say so and suggest
+  `! gh auth login`.
+
+Then find git repos in what I chose, skipping dependency folders. Record
+path, remote, visibility, default branch and last commit. For remote-only
+candidates, record remote, visibility, default branch and last push.
 Ask me:
 - which repos this persona points at (recommend recently active ones),
 - whether each stays where it is (sibling) or is cloned under `<persona>/repos/` (recommend leaving existing clones where they are),

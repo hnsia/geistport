@@ -38,8 +38,10 @@ echo 'eval "$(geist env)"' >> ~/.zshrc                   # exports GEIST_SHELL, 
 
 ## 4. Repos
 
-Either let the `persona-onboarding` skill inventory your machine (start
-`claude` in `persona/` and ask it to onboard the persona), or edit
+Either let the `persona-onboarding` skill inventory your repos (start
+`claude` in `persona/` and ask it to onboard the persona; it first asks
+which folders to scan and whether to list remote repos you haven't cloned
+yet), or edit
 `persona/repos.json` by hand:
 
 ```json
