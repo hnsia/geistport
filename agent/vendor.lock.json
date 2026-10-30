@@ -2,13 +2,13 @@
   "sources": {
     "mattpocock-skills": {
       "repo": "https://github.com/mattpocock/skills.git",
-      "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18",
-      "fetched": "2026-11-29",
+      "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "fetched": "2026-12-20",
       "license": "MIT License",
       "skills": {
         "domain-modeling": {
           "path": "skills/engineering/domain-modeling",
-          "hash": "7d4453f798d7785c945972abe0871493caf884fa3ee82725cc71e783de6176ea",
+          "hash": "0309daaa3e5520b6a1d9c8496bb20284c478748148910730294311ee5690e364",
           "requestedBy": "grill-with-docs"
         },
         "grill-me": {
@@ -21,8 +21,12 @@
         },
         "grilling": {
           "path": "skills/productivity/grilling",
-          "hash": "485451958784497cd4c4dbea13cb5bbb579da58fac0d0e45f3bcb310fab68ac7",
+          "hash": "d5a97de4772ce8bd340be2870235fe94a0c97ec19cfb33f1d9459d59a9dbbd40",
           "requestedBy": "grill-me"
+        },
+        "writing-for-agents": {
+          "path": "skills/productivity/writing-for-agents",
+          "hash": "e79a2476b2417b228922453478d9505a6b9af19f3a412e560728ce62ed3555ca"
         }
       }
     }
