@@ -145,7 +145,8 @@ Also:
 ## 5. Example: Matt Pocock's grill skills
 
 Vendored in this shell: `grill-me`, `grill-with-docs`, and their dependencies
-`grilling` and `domain-modeling`.
+`grilling` and `domain-modeling`. Also `writing-for-agents`, the style guide
+for skills and steering files, which the retro skill calls before editing them.
 
 - `/grill-me`: an interview that resolves every branch of a plan. No files are written.
 - `/grill-with-docs`: the same interview, plus `domain-modeling`, which writes
