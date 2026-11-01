@@ -54,7 +54,8 @@ Content flows **up** (persona → shell) only by promotion ([guide/promotion.md]
 │   ├── AGENTS.md, CLAUDE.md              task scope + generated repo list
 │   ├── plan.md notes.md links.md task.json
 │   └── code/<repo>/                      git worktrees (not committed)
-└── archive/<date>-<slug>/                finished tasks (+ sessions/<tool>/…)
+├── archive/<date>-<slug>/                finished tasks (+ sessions/<tool>/…)
+└── retros/                               retro logs, watchlist.md, backlog.md (retro skill)
 ```
 
 Sibling repos (outside the persona) are just pointers with an absolute or

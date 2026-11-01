@@ -17,5 +17,6 @@ remote this employer allows, or nowhere.
 | `repos/` | Main clones of repos (storage; stays on the default branch) | **no** |
 | `work/<task>/` | Active tasks: plan, notes, links, and `code/<repo>` worktrees | plan and notes yes, `code/` no |
 | `archive/<task>/` | Finished tasks: plan, notes, links, session transcripts | yes |
+| `retros/` | Retro logs, watchlist and backlog (written by the retro skill) | yes |
 
 Created {{DATE}} from the shell's `templates/persona`.
