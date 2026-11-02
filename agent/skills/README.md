@@ -8,7 +8,7 @@ override these.
 |---|---|
 | `task-kickoff` | Start a task: `geist task new`, then write the plan before any code |
 | `verify-change` | Verify a change: the repo's own checks, then generic checks against the plan |
-| `task-wrap-up` | Finish: links, retro, capture learnings, `geist task done` |
+| `task-wrap-up` | Finish: links, task notes, capture flagged learnings, `geist task done`, suggest a retro |
 | `retro` | User-invoked. Mine archived tasks (or interview me, `open` mode) for durable fixes to skills, instructions and knowledge bases |
 | `knowledge-capture` | Put a learning in the right layer and folder |
 | `promote-to-shell` | Generalise a persona learning into the shell, scrubbed |
