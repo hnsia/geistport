@@ -40,8 +40,10 @@ Things that are uncertain, unbuilt, or worth deciding next. Each item says why i
     Claude plugin as well (namespaced skills, plugin MCP), for sharing.
 11. **Gemini CLI and others.** Add a target (paths, `GEMINI.md`, settings
     format). The architecture already allows it.
-12. **Retrospective tooling.** Summarise `archive/*/sessions` and notes across
-    tasks into a periodic retro, using a skill or a command.
+12. **Retrospective tooling.** Partly built: the retro skill mines archived
+    tasks and keeps a ledger in `persona/retros/`. Not built: copying
+    planning sessions started in the persona folder, which `geist task done`
+    only picks up when they mention the task path early on.
 13. **Wiki generation and upkeep** (Karpathy-style LLM wiki, as Matt describes).
     Where its tooling lives, and how it splits between shell and persona.
 

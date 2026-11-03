@@ -50,8 +50,8 @@ verification was hard to work out, write it into that repo's docs.
 
 ## Finish
 
-Use **task-wrap-up**: links into `links.md`, retro into `notes.md`,
-learnings through **knowledge-capture**, then:
+Use **task-wrap-up**: links into `links.md`, task notes into `notes.md`,
+learnings you flagged through **knowledge-capture**, then:
 
 ```bash
 geist task done rate-limit-checkout          # refuses if anything is uncommitted or unpushed
@@ -61,6 +61,28 @@ geist task done rate-limit-checkout --delete-branches   # also delete local task
 The worktrees are removed, branches are kept (unless you asked otherwise),
 session transcripts are copied into `sessions/`, and the folder moves to
 `persona/archive/`. If the persona is a git repo, commit the archive there.
+
+## Retro
+
+Wrap-up suggests a retro but never runs it. Run `/retro` from the persona
+folder when you choose: after one task, or batched across several. It mines
+the archived transcripts and notes, keeps only findings that recur, stay true
+for months and that the code can't answer, and proposes edits to skills,
+instructions and knowledge bases. Company repo changes only go to a backlog.
+Nothing is edited until you approve.
+
+```text
+/retro                    archived tasks not yet retroed
+/retro <task>...          specific tasks, by id or slug
+/retro --last 5           the last N archived tasks
+/retro open               interview: what is the workflow missing?
+```
+
+It keeps its memory in `persona/retros/` (dated logs, `watchlist.md`,
+`backlog.md`), so later retros spot repeats without re-reading old
+transcripts. Run it after `geist task done`: transcripts live in each tool's
+own folder and are copied into the archive, so removing worktrees loses
+nothing.
 
 ## Housekeeping
 
