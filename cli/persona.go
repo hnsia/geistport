@@ -13,10 +13,14 @@ const personaUsage = `Usage:
   geist persona use <name>
   geist persona list
   geist persona path [name]
+  geist persona diff [name] [--since COMMIT] [--name-only]
+  geist persona upgrade [name] [--since COMMIT] [--dry-run] [--mark]
 
 init copies templates/persona into personas/<name> (or --dir PATH, linked
 from personas/<name>), records persona.json and makes it the active persona.
 --git turns the persona into its own local git repo (no remote is added).
+diff and upgrade bring later template changes into an existing persona
+('geist persona diff -h' for details).
 `
 
 func cmdPersona(args []string) error {
@@ -72,6 +76,10 @@ func cmdPersona(args []string) error {
 		}
 		fmt.Println(p.Root)
 		return nil
+	case "diff":
+		return personaDiff(sh, args[1:], false)
+	case "upgrade":
+		return personaDiff(sh, args[1:], true)
 	case "-h", "--help", "help":
 		fmt.Print(personaUsage)
 		return nil
@@ -112,7 +120,7 @@ func personaInit(sh *Shell, args []string) error {
 	if err := copyTemplate(tmpl, target, vars); err != nil {
 		return err
 	}
-	cfg := PersonaConfig{Name: name, Description: *desc, Created: today()}
+	cfg := PersonaConfig{Name: name, Description: *desc, Created: today(), TemplateCommit: shellCommit(sh)}
 	if err := writeJSON(filepath.Join(target, "persona.json"), cfg); err != nil {
 		return err
 	}

@@ -30,6 +30,9 @@ type PersonaConfig struct {
 	Description  string `json:"description,omitempty"`
 	Created      string `json:"created,omitempty"`
 	BranchPrefix string `json:"branchPrefix,omitempty"` // e.g. "feat/" for task branches
+	// TemplateCommit is the shell commit whose templates/persona this persona
+	// was copied from, or last upgraded to ('geist persona diff').
+	TemplateCommit string `json:"templateCommit,omitempty"`
 }
 
 type Persona struct {
