@@ -65,6 +65,15 @@ func cmdDoctor(args []string) error {
 		if exists(p.Path(".git")) {
 			ok("persona is its own git repo")
 		}
+		if p.Cfg.TemplateCommit == "" {
+			note("no template baseline in persona.json (run 'geist persona diff --since <commit>' once, then upgrade)")
+		} else if out, err := git(sh.Root, "diff", "--name-only", p.Cfg.TemplateCommit, "--", templateDir); err != nil {
+			note("template baseline %.7s is not in the shell repo: %v", p.Cfg.TemplateCommit, err)
+		} else if out != "" {
+			note("templates/persona changed since this persona's baseline (geist persona diff)")
+		} else {
+			ok("persona is up to date with templates/persona")
+		}
 		if repos, err := loadRepos(p); err != nil {
 			bad("repos.json: %v", err)
 		} else {
