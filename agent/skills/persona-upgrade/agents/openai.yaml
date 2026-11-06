@@ -1,0 +1,5 @@
+interface:
+  display_name: "Persona upgrade"
+  short_description: "Bring shell template changes into the active persona."
+policy:
+  allow_implicit_invocation: false

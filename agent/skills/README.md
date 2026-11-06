@@ -13,6 +13,7 @@ override these.
 | `knowledge-capture` | Put a learning in the right layer and folder |
 | `promote-to-shell` | Generalise a persona learning into the shell, scrubbed |
 | `persona-onboarding` | Set up a new persona (adapted from Matt Pocock's Home Repo setup prompt) |
+| `persona-upgrade` | User-invoked. Bring template changes into the persona: `geist persona upgrade` for safe changes, then merge edited files with my approval |
 
 Vendored third-party skills live in `../vendor/` (see `geist skills list`).
 To customise one, copy it here under the same name.
