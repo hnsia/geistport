@@ -44,7 +44,7 @@ Content flows **up** (persona → shell) only by promotion ([guide/promotion.md]
 <persona>/                                local; optionally its own git repo
 ├── AGENTS.md, CLAUDE.md                  persona instructions + generated "Other Repos" block
 ├── GLOSSARY-MAP.md                       persona is the default doc context
-├── persona.json                          name, description, branchPrefix
+├── persona.json                          name, description, branchPrefix, templateCommit
 ├── repos.json                            repo pointers
 ├── persona.env                           secrets (never committed)
 ├── agent/                                overrides: skills/ vendor/ agents/ mcp/ plugins.json instructions/persona.md

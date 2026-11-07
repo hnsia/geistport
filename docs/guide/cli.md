@@ -11,10 +11,12 @@ Flags and arguments can be given in any order.
 
 | Command | Does |
 |---|---|
-| `geist persona init <name> [--dir PATH] [--description TEXT] [--git] [--no-use]` | Copy `templates/persona`, write `persona.json`, generate the empty "Other Repos" block, optionally `git init` and commit, and make it active |
+| `geist persona init <name> [--dir PATH] [--description TEXT] [--git] [--no-use]` | Copy `templates/persona`, write `persona.json` (including `templateCommit`, the shell commit it was copied from), generate the empty "Other Repos" block, optionally `git init` and commit, and make it active |
 | `geist persona use <name>` | Point `persona` at `personas/<name>` (then run `geist install`) |
 | `geist persona list` | List personas; `*` marks the active one |
 | `geist persona path [name]` | Print a persona's absolute path |
+| `geist persona diff [name] [--since COMMIT] [--name-only]` | List what changed in `templates/persona` since the persona's `templateCommit` (or `--since`), rendered with the persona's values, as added, clean update, needs merge or removed, with diffs |
+| `geist persona upgrade [name] [--since COMMIT] [--dry-run] [--mark]` | Copy added files and apply clean updates (managed blocks such as the repo pointers are kept). Records the shell's HEAD as the new baseline once nothing needs merging. `--mark` only records the baseline |
 
 `$GEIST_PERSONA` (a name or a path) overrides the active link for one command.
 
