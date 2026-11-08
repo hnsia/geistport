@@ -33,9 +33,10 @@ Things that are uncertain, unbuilt, or worth deciding next. Each item says why i
 8. **Leak check (R32).** `geist check-leaks` (or a pre-commit hook in the shell)
    that greps staged changes for persona glossary terms, repo names,
    internal hostnames and the persona name.
-9. **Persona template upgrades.** A persona copied from an older template
-   doesn't get later template improvements. Idea: `geist persona diff` to show
-   template changes since the persona's `created` date.
+9. **Persona template upgrades.** Built: `geist persona diff` and
+   `geist persona upgrade` ([guide/personas.md](guide/personas.md#template-upgrades)).
+   Open: `templates/task` changes don't reach active tasks (they are short-lived),
+   and needs-merge files are merged by hand rather than three-way merged.
 10. **Claude Code plugin output.** Optionally package `agent/` as a local
     Claude plugin as well (namespaced skills, plugin MCP), for sharing.
 11. **Gemini CLI and others.** Add a target (paths, `GEMINI.md`, settings

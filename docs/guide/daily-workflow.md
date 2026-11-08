@@ -87,6 +87,7 @@ nothing.
 ## Housekeeping
 
 - `geist task list`: active and archived tasks.
-- `geist doctor` after pulling shell changes; `geist install` after changing `agent/`.
+- `geist doctor` after pulling shell changes; `geist install` after changing `agent/`;
+  `geist persona diff` when doctor says the persona template changed.
 - Commit shell changes (workflow, universal knowledge) to the shell. Commit
   persona changes to the persona. Never cross them.

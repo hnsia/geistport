@@ -47,8 +47,52 @@ allows, or nowhere.
 ## Customising a persona
 
 - `persona.json`: `description`, and `branchPrefix` (for example `"feat/"`) for task branches.
+  `templateCommit` is written by geist (see below).
 - `agent/`: persona-only skills, subagents and MCP servers, plus
   `instructions/persona.md` (appended to the global instructions).
 - `knowledge-base/`: domain knowledge, kept indexed like the shell's.
 
 Re-run `geist install` after changes.
+
+## Template upgrades
+
+`geist persona init` copies `templates/persona` once. Later template
+improvements reach an existing persona only through `geist persona diff`
+and `geist persona upgrade`. Skills, subagents and instructions need none
+of this: they come from the shell through `geist install`.
+
+```bash
+git pull                          # in the shell
+geist doctor                      # notes when templates/persona changed since the persona's baseline
+geist persona diff                # what changed, file by file, with diffs
+geist persona upgrade --dry-run   # what upgrade would write
+geist persona upgrade             # copy added files, apply clean updates
+# merge any "needs merge" files by hand, then:
+geist persona upgrade --mark      # record the shell's HEAD as the new baseline
+```
+
+Or run `/persona-upgrade` in an agent session. The skill runs the same
+commands, finds the baseline for an older persona, and proposes merges for
+"needs merge" files (keeping your edits, adding the template change) for
+you to approve.
+
+| Status | Meaning | `upgrade` does |
+|---|---|---|
+| added | New in the template, missing in the persona | Copies it |
+| clean update | Changed in the template; the persona's copy is untouched | Replaces it, keeping managed blocks such as the repo pointers |
+| needs merge | Changed in the template, and you edited the persona's copy (or deleted it) | Shows the template's diff; you merge by hand |
+| removed | Gone from the template, still in the persona | Nothing; delete it if unused |
+
+The baseline is a shell **commit** (`templateCommit` in `persona.json`), not a
+date: commit dates can be set to anything, so a date can't say which
+template changes a persona has seen. `upgrade` only moves the baseline once
+nothing needs merging, so a pending merge keeps showing up until you
+`--mark` it. If the persona is a git repo, commit the result there.
+
+Personas created before `templateCommit` existed have no baseline. Pass
+`--since <commit>` once. Don't pick it by date, since commit dates can be
+anything: it's the commit in `git log -- templates/persona` whose template
+the persona was copied from. The persona-upgrade skill works it out by
+checking which candidate explains the persona's differences from today's
+template. Without `--since`, `diff` compares the template with the persona
+directly and can't tell your edits from template changes.
